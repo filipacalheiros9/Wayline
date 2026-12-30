@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 200" preserveAspectRatio="none">
+  <!-- As faixas claras do fundo ficam por cima dos pontos, que assim só aparecem nas escuras -->
+  <path fill="#f6f8f8" d="M0 26L75 36 100 26V74L25 84 0 74z"/>
+  <path fill="#f1f4f4" d="M0 120l75 10 25-10v44l-75 10L0 164z"/>
+  <!-- Divisórias em laranja suave: polígonos finos, com cerca de 5 px na dobra e a afinar de forma diferente para cada ponta -->
+  <path fill="#f0944c" d="M0 26L75 36 100 26V26.8L75.5 37.25 0 26.3z"/>
+  <path fill="#f0944c" d="M0 74L25 84 100 74V74.3L24.5 85.25 0 74.8z"/>
+  <path fill="#f0944c" d="M0 120L75 130 100 120V120.8L75.5 131.25 0 120.3z"/>
+  <path fill="#f0944c" d="M0 164L25 174 100 164V164.3L24.5 175.25 0 164.8z"/>
+</svg>

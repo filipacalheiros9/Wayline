@@ -1,0 +1,27 @@
+# Servidor com a placa gráfica + túnel do ngrok (HTTPS com certificado válido, sem aviso no telemóvel).
+# Ligar:    docker compose up -d        Endereço: docker compose logs ngrok | findstr url=
+# Desligar: docker compose down
+# Precisa de server/data/ngrok.yml com o token do ngrok (fica fora da imagem e não se publica).
+services:
+  servidor:
+    build: .
+    image: wayline-servidor
+    environment:
+      NAV_DOCKER: "1"
+      HF_HOME: /hf
+    volumes:
+      - ./server:/app/server
+      - ./web:/app/web:ro
+      - ${USERPROFILE}/.cache/huggingface:/hf
+    ports:
+      - "127.0.0.1:8000:8000"   # no PC: http://localhost:8000
+    gpus: all
+    restart: unless-stopped
+
+  ngrok:
+    image: ngrok/ngrok:3
+    command: ["http", "servidor:8000", "--config", "/etc/ngrok.yml", "--log", "stdout"]
+    volumes:
+      - ./server/data/ngrok.yml:/etc/ngrok.yml:ro
+    depends_on: [servidor]
+    restart: unless-stopped

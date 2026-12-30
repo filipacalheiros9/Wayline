@@ -1,0 +1,11 @@
+# PyTorch com CUDA (placas NVIDIA). Sem placa, apagar a linha --extra-index-url e o "+cu130".
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.14.1+cu130
+transformers==5.27.1
+fastapi==0.167.0
+uvicorn[standard]==0.56.0
+python-multipart==0.0.34
+pillow==13.0.0
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+cryptography==51.0.1
